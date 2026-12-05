@@ -1,5 +1,15 @@
 #!/usr/bin/env bash
 
+# s390x CI: print runner environment to aid debugging of nightly build failures
+echo "===== s390x CI runner diagnostics ====="
+date -u
+uname -a
+id
+nproc
+free -h 2>/dev/null || true
+df -h . 2>/dev/null | tail -1
+echo "======================================="
+
 source="${BASH_SOURCE[0]}"
 
 function is_cygwin_or_mingw()
